@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "id": "mining-overlay",
+    "version": "${version}",
+    "name": "Example Mod",
+    "description": "This is an example description! Tell everyone what your mod is about!",
+    "license": "CC0-1.0",
+    "environment": "*",
+    "entrypoint": {
+        "clinet": [
+            "pl.jepson.client.MiningOverlay"
+        ]
+    },
+    "mixins": [
+	{
+	    "config": "mining-overlay.client.mixins.json",
+	    "environment": "client"
+	}
+    ],
+    "depends": {
+	"fabricloader": ">=0.19.2",
+	"minecraft": "~1.21.11",
+	"java": ">=21"
+    }
+}
