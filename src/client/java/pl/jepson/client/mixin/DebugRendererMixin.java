@@ -22,6 +22,8 @@ public abstract class DebugRendererMixin {
     @Inject(method = "refreshRendererList",
             at = @At(value = "TAIL"))
     public void refreshRendererList(CallbackInfo ci) {
-        this.renderers.add(new MiningOverlayRenderer(Minecraft.getInstance()));
+        if (Minecraft.getInstance().debugEntries.isCurrentlyEnabled(DebugScreenEntriesAccessor.MINING_OVERLAY())) {
+            this.renderers.add(new MiningOverlayRenderer(Minecraft.getInstance()));
+        }
     }
 }

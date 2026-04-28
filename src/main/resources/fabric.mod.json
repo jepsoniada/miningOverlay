@@ -6,11 +6,6 @@
     "description": "This is an example description! Tell everyone what your mod is about!",
     "license": "CC0-1.0",
     "environment": "*",
-    "entrypoint": {
-        "clinet": [
-            "pl.jepson.client.MiningOverlay"
-        ]
-    },
     "mixins": [
 	{
 	    "config": "mining-overlay.client.mixins.json",
