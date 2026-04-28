@@ -34,35 +34,25 @@ public class MiningOverlayRenderer implements DebugRenderer.SimpleDebugRenderer 
         float maxY = this.minecraft.level.getMaxY() + 1;
         double playerX = Math.floor(entity.position().x);
         double playerY = Math.floor(entity.position().z);
-        Vec2 gridOrigin1 = new Vec2((float)(playerX - (playerX % 5)), (float)(playerY - (playerY % 5)));
-        Vec2 gridOrigin2 = gridOrigin1.add(new Vec2(-1, 2));
-        Vec2 gridOrigin3 = gridOrigin2.add(new Vec2(-2, -1));
-        Vec2 gridOrigin4 = gridOrigin3.add(new Vec2(1, -2));
-        Vec2 gridOrigin5 = gridOrigin2.add(new Vec2(2, 1));
-        int[] offsets = IntStream.range(0, 5).map((a) -> (a - 2) * 5).toArray();
+        Vec2[] gridOrigins = IntStream.range(0, 5)
+            .mapToObj((a) -> new Vec2((float)(playerX - (1 * a) - (playerX >= 0
+                                                                   ? playerX % 5
+                                                                   : 5 + (playerX % 5))),
+                                      (float)(playerY + (2 * a) - (playerY >= 0
+                                                                   ? playerY % 5
+                                                                   : 5 + (playerY % 5)))))
+            .toArray(Vec2[]::new);
+        int[] offsetsX = IntStream.range(0, 5).map((a) -> (a - 1) * 5).toArray();
+        int[] offsetsY = IntStream.range(0, 5).map((a) -> (a - 2) * 5).toArray();
 
-        for (int x : offsets) {
-            for (int y : offsets) {
-                Gizmos.line(new Vec3(gridOrigin1.x + x, minY, gridOrigin1.y + y).add(0.5),
-                            new Vec3(gridOrigin1.x + x, maxY, gridOrigin1.y + y).add(0.5),
-                            YELLOW,
-                            THICK_WIDTH);
-                Gizmos.line(new Vec3(gridOrigin2.x + x, minY, gridOrigin2.y + y).add(0.5),
-                            new Vec3(gridOrigin2.x + x, maxY, gridOrigin2.y + y).add(0.5),
-                            YELLOW,
-                            THICK_WIDTH);
-                Gizmos.line(new Vec3(gridOrigin3.x + x, minY, gridOrigin3.y + y).add(0.5),
-                            new Vec3(gridOrigin3.x + x, maxY, gridOrigin3.y + y).add(0.5),
-                            YELLOW,
-                            THICK_WIDTH);
-                Gizmos.line(new Vec3(gridOrigin4.x + x, minY, gridOrigin4.y + y).add(0.5),
-                            new Vec3(gridOrigin4.x + x, maxY, gridOrigin4.y + y).add(0.5),
-                            YELLOW,
-                            THICK_WIDTH);
-                Gizmos.line(new Vec3(gridOrigin5.x + x, minY, gridOrigin5.y + y).add(0.5),
-                            new Vec3(gridOrigin5.x + x, maxY, gridOrigin5.y + y).add(0.5),
-                            YELLOW,
-                            THICK_WIDTH);
+        for (int x : offsetsX) {
+            for (int y : offsetsY) {
+                for (Vec2 gridOrigin : gridOrigins) {
+                    Gizmos.line(new Vec3(gridOrigin.x + x, minY, gridOrigin.y + y).add(0.5),
+                                new Vec3(gridOrigin.x + x, maxY, gridOrigin.y + y).add(0.5),
+                                YELLOW,
+                                THICK_WIDTH);
+                }
             }
         }
     }
